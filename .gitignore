@@ -1,3 +1,7 @@
+#2026-04-02
+*.sdf
+*pkl
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
