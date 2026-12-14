@@ -2,3 +2,4 @@
 *.sdf
 *.npz
 .venv
+./data
