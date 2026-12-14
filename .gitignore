@@ -2,4 +2,4 @@
 *.sdf
 *.npz
 .venv
-./data
+data/*.csv
