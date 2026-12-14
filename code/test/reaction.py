@@ -6,22 +6,22 @@ from rxnutils.chem.reaction import ChemicalReaction
 
 
 def atom_mapping(df):
-    df['reaction'] = df['parent_standardized'] + '>>' + df['child_standardized']
+    df["reaction"] = df["parent_standardized"] + ">>" + df["child_standardized"]
     rxn_mapper = RXNMapper()
-    rxns = df['reaction'].tolist()
+    rxns = df["reaction"].tolist()
     results = rxn_mapper.get_attention_guided_atom_maps(rxns)
-    mapped_rxns = [result['mapped_rxn'] for result in results]
-    confidences = [result['confidence'] for result in results]
+    mapped_rxns = [result["mapped_rxn"] for result in results]
+    confidences = [result["confidence"] for result in results]
 
-    df['mapped_reaction'] = mapped_rxns
-    df['confidence'] = confidences
+    df["mapped_reaction"] = mapped_rxns
+    df["confidence"] = confidences
 
     return df
 
 
 def extract_template(df):
-    mapped_rxns = df['mapped_reaction'].tolist()
-    confidences = df['confidence'].tolist()
+    mapped_rxns = df["mapped_reaction"].tolist()
+    confidences = df["confidence"].tolist()
 
     templates_1 = []
     templates_0 = []
@@ -51,23 +51,22 @@ def extract_template(df):
             templates_0.append(None)
 
     reactions = pd.DataFrame({
-        'parent_smiles': df['parent_standardized'],
-        'child_smiles': df['child_standardized'],
-        'reaction': df['reaction'],
-        'mapped_reaction': df['mapped_reaction'],
-        'confidence': df['confidence'],
-        'template r=1': templates_1,
-        'template r=0': templates_0,
+        "parent_smiles": df["parent_standardized"],
+        "child_smiles": df["child_standardized"],
+        "reaction": df["reaction"],
+        "mapped_reaction": df["mapped_reaction"],
+        "confidence": df["confidence"],
+        "template r=1": templates_1,
+        "template r=0": templates_0,
     })
 
     return reactions
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
 
-    df = pd.read_csv("02_MetaTrans_clean.csv")
+    df = pd.read_csv("test.csv")
     #df = df.head(100)
-    #df = df.iloc[7900:]
     df = atom_mapping(df)
     df = extract_template(df)
-    df.to_csv('03_MetaTrans_reaction.csv', index=False)
+    df.to_csv("test_result.csv", index=False)
